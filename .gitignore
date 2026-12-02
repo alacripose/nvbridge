@@ -1,0 +1,17 @@
+# The Mesa build tree lives in the WSL distro (/srv/nvbridge); what belongs here is the probe that
+# builds it, not a gigabyte of build objects.
+mesa/
+mesa-mesa-*/
+build/
+*.o
+*.a
+*.so
+
+# No game files are ever copied into this repository. The project reads the Vulkan renderer's import
+# names as a measurement target; it does not ship, modify or redistribute Deadlock.
+*.dll
+*.vpk
+*.exe
+
+__pycache__/
+*.pyc

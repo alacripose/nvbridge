@@ -1,0 +1,106 @@
+{
+  "schema": "popit.nvbridge-closeout/1",
+  "checks": [
+    {
+      "check": "project exists",
+      "ok": true,
+      "detail": "projects/nvbridge"
+    },
+    {
+      "check": "has AGENTS.md",
+      "ok": true,
+      "detail": "19396 bytes"
+    },
+    {
+      "check": "has docs/ARCHITECTURE.md",
+      "ok": true,
+      "detail": "3691 bytes"
+    },
+    {
+      "check": "has docs/BUILD.md",
+      "ok": true,
+      "detail": "3398 bytes"
+    },
+    {
+      "check": "has tickets/NVB-0001.md",
+      "ok": true,
+      "detail": "3255 bytes"
+    },
+    {
+      "check": "has reports/capability.json",
+      "ok": true,
+      "detail": "3004 bytes"
+    },
+    {
+      "check": "has reports/wsl-probe.json",
+      "ok": true,
+      "detail": "662 bytes"
+    },
+    {
+      "check": "has probes/wsl_probe.py",
+      "ok": true,
+      "detail": "1638 bytes"
+    },
+    {
+      "check": "fixture carried verbatim",
+      "ok": true,
+      "detail": "15625 bytes, digest blake3:76e9f03a1f57842967ccd2f119b8fd87cc3cb1a6cc578b05462d54d8692851e3"
+    },
+    {
+      "check": "capability report held",
+      "ok": true,
+      "detail": "4/4"
+    },
+    {
+      "check": "no NVIDIA Vulkan ICD (the premise)",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "check": "Dzn absent, so it must be built",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "check": "D3D12 present (the route)",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "check": "Deadlock Vulkan renderer present",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "check": "out-of-kit copy retired",
+      "ok": true,
+      "detail": "F:\\Documents\\nvbridge"
+    },
+    {
+      "check": "kit ledger carries the ruling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "kit ledger carries the capability act",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "kit ledger carries the documents act",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "ledger chain unbroken",
+      "ok": true,
+      "detail": "15 rows, head blake3:3c4acdf8facc58395"
+    }
+  ],
+  "passed": 19,
+  "total": 19,
+  "failed": [],
+  "state": "held",
+  "ledger_rows": 15,
+  "ledger_head": "blake3:3c4acdf8facc58395f7976d3bc4fd9fc7b08927573ec02ece4590afe6ac8315b"
+}

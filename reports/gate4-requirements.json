@@ -1,0 +1,52 @@
+{
+  "schema": "nvbridge.deadlock-vulkan-imports/1",
+  "dll": {
+    "path": "D:\\SteamLibrary\\steamapps\\common\\Deadlock\\game\\bin\\win64\\rendersystemvulkan.dll",
+    "machine": "0x8664",
+    "machine_name": "x86-64",
+    "sections": 5,
+    "timestamp": 1795545341,
+    "pe32_plus": true,
+    "bytes": 6266008
+  },
+  "vulkan_names_found": 789,
+  "signals": {
+    "vkCmdBeginRendering": "Vulkan 1.3 dynamic rendering",
+    "vkCmdDrawIndirectCount": "Vulkan 1.2 draw indirect count",
+    "vkCmdPipelineBarrier2": "Vulkan 1.3 synchronization2",
+    "vkCmdTraceRaysKHR": "ray tracing dispatch",
+    "vkCreateDescriptorUpdateTemplate": "descriptor update templates",
+    "vkCreateDevice": "creates a logical device",
+    "vkCreateInstance": "uses the Vulkan instance path at all",
+    "vkCreateRayTracingPipelinesKHR": "ray tracing",
+    "vkCreateShaderModule": "SPIR-V shader modules",
+    "vkCreateSwapchainKHR": "uses the swapchain extension (Wine must provide it)",
+    "vkGetAccelerationStructureBuildSizesKHR": "acceleration structures",
+    "vkGetBufferDeviceAddress": "Vulkan 1.2 buffer device address",
+    "vkGetMemoryFdKHR": "external memory (Linux fd path)",
+    "vkGetMemoryWin32HandleKHR": "external memory (Windows handle path)",
+    "vkGetPhysicalDeviceFeatures2": "queries features through the KHR/1.1 struct chain",
+    "vkGetPhysicalDeviceMemoryProperties2": "1.1 memory properties",
+    "vkGetPhysicalDeviceProperties2": "queries properties through the struct chain",
+    "vkGetPhysicalDeviceQueueFamilyProperties2": "1.1 queue properties",
+    "vkGetPhysicalDeviceSurfaceCapabilities2KHR": "surface capabilities 2",
+    "vkGetPhysicalDeviceToolProperties": "Vulkan 1.3 tool properties",
+    "vkGetSemaphoreCounterValue": "Vulkan 1.2 timeline semaphores",
+    "vkQueueSubmit2": "Vulkan 1.3 synchronization2",
+    "vkSetDebugUtilsObjectNameEXT": "debug utils naming",
+    "vkWaitSemaphores": "Vulkan 1.2 timeline semaphores"
+  },
+  "generations": {
+    "vulkan-1.0-core": true,
+    "vulkan-1.1-struct-chain": true,
+    "vulkan-1.2-timeline-or-bda": true,
+    "vulkan-1.3-dynamic-rendering": true,
+    "swapchain-khr": true,
+    "ray-tracing": true,
+    "windows-external-memory": true
+  },
+  "architecture_note": "rendersystemvulkan.dll is a Windows PE. Dzn is a Linux .so loaded by the Linux Vulkan loader inside WSL. A Linux ICD cannot serve a Windows process, so gate 4 cannot mean 'deadlock.exe loads the WSL driver'. The routes that can connect them are: (a) run the Windows binary under Wine/Proton inside WSL, where Wine is the Win32 host and Dzn is the Vulkan driver underneath; or (b) a Windows-side Vulkan ICD, which is not what this project built.",
+  "how_names_were_read": "ASCII scan for vk* symbols across the whole binary, not a PE import-table walk. It answers 'which entry points does this DLL reference', not 'which library exports each'.",
+  "gate4_state": "requirements measured; no attempt run",
+  "digest": "blake3:7f1e6d6750084c1309207150430dc97e5e9d7907f1301ce0c36d4abc4586b892"
+}

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# What can this WSL2 Debian reach of the physical GPU? One measurement per line, no assumptions.
+set -u
+echo "os:$(. /etc/os-release 2>/dev/null; echo "$PRETTY_NAME")"
+echo "kernel:$(uname -r)"
+echo "virt:$(systemd-detect-virt 2>/dev/null || echo none)"
+echo "dxg:$([ -e /dev/dxg ] && echo present || echo absent)"
+echo "d3d12:$([ -e /usr/lib/wsl/lib/libd3d12.so ] && echo present || echo absent)"
+echo "dxcore:$([ -e /usr/lib/wsl/lib/libdxcore.so ] && echo present || echo absent)"
+echo "cuda:$([ -e /usr/lib/wsl/lib/libcuda.so.1 ] && echo present || echo absent)"
+echo "gpu:$(/usr/lib/wsl/lib/nvidia-smi --query-gpu=name,driver_version,compute_cap --format=csv,noheader 2>/dev/null | head -1)"
+echo "nvidia_icd:$([ -e /usr/share/vulkan/icd.d/nvidia_icd.json ] && echo present || echo absent)"
+echo "dzn:$([ -e /usr/lib/x86_64-linux-gnu/libvulkan_dzn.so ] && echo present || echo absent)"
+echo "mesa:$(dpkg-query -W -f='${Version}' mesa-vulkan-drivers:amd64 2>/dev/null | head -1)"
+echo "lavapipe:$([ -e /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so ] && echo present || echo absent)"
+echo "directx_headers:$(apt-cache policy directx-headers-dev 2>/dev/null | grep -m1 Candidate | tr -s ' ')"
+echo "cpus:$(nproc)"
+echo "deadlock:$([ -d /mnt/d/SteamLibrary/steamapps/common/Deadlock ] && echo present || echo absent)"
+echo "dl_vulkan_dll:$([ -e /mnt/d/SteamLibrary/steamapps/common/Deadlock/game/bin/win64/rendersystemvulkan.dll ] && echo present || echo absent)"
+echo "dl_vulkan_shaders:$([ -e /mnt/d/SteamLibrary/steamapps/common/Deadlock/game/citadel/shaders_vulkan_dir.vpk ] && echo present || echo absent)"

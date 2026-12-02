@@ -1,0 +1,26 @@
+{
+  "schema": "popit.nvbridge-docs/1",
+  "project": "projects/nvbridge",
+  "written": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 19256
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 3628
+    },
+    {
+      "path": "docs/BUILD.md",
+      "bytes": 3318
+    },
+    {
+      "path": "tickets/NVB-0001.md",
+      "bytes": 3191
+    }
+  ],
+  "fixture_digest": "blake3:76e9f03a1f57842967ccd2f119b8fd87cc3cb1a6cc578b05462d54d8692851e3",
+  "fixture_bytes": 15655,
+  "fixture_verbatim": true,
+  "digest": "blake3:4609a1c93049eb1c6c55d94787fd8414c3170b7ecf16f64d8bd8de3655d372c5"
+}

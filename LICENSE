@@ -1,0 +1,6 @@
+nvbridge — MIT
+
+This project's own code and documents are MIT. It builds against Mesa (MIT), Vulkan-Headers
+(Apache-2.0), DirectX-Headers (MIT) and depends on the family devkit. Deadlock itself is not
+included, not modified and not redistributed: this project reads `rendersystemvulkan.dll`'s import
+names as a measurement target and never ships game files.

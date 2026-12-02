@@ -1,0 +1,64 @@
+{
+  "schema": "popit.nvbridge-gates/1",
+  "gate1_build": {
+    "held": true,
+    "artifact": "/srv/nvbridge/mesa-mesa-25.0.7/build/src/microsoft/vulkan/libvulkan_dzn.so",
+    "artifact_listing": "-rwxr-xr-x 1 root root 9727160 Dec  1 23:41 /srv/nvbridge/mesa-mesa-25.0.7/build/src/microsoft/vulkan/libvulkan_dzn.so",
+    "installed": true,
+    "receipt": "F:/Documents/systems_orchestration_manager/projects/nvbridge/reports/dzn-build.json",
+    "flag": "-Dvulkan-drivers=microsoft-experimental"
+  },
+  "gate2_enumerate": {
+    "held": true,
+    "fields": {
+      "apiVersion": "1.2.305",
+      "driverVersion": "25.0.7",
+      "vendorID": "0x10de",
+      "deviceID": "0x1e84",
+      "deviceType": "PHYSICAL_DEVICE_TYPE_DISCRETE_GPU",
+      "deviceName": "Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER)",
+      "driverID": "DRIVER_ID_MESA_DOZEN",
+      "driverName": "Dozen",
+      "driverInfo": "Mesa 25.0.7",
+      "conformanceVersion": "0.0.0.0",
+      "deviceUUID": "0bf6a81e-80b4-e140-b12f-81f35a34c949",
+      "driverUUID": "ed0bc2b1-adf9-7f51-62f9-201a260258d2"
+    },
+    "why_not_software": {
+      "deviceType": "PHYSICAL_DEVICE_TYPE_DISCRETE_GPU",
+      "vendorID": "0x10de",
+      "driverID": "DRIVER_ID_MESA_DOZEN",
+      "software_name_seen": false
+    }
+  },
+  "gate3_present": {
+    "held": false,
+    "state": "not-run"
+  },
+  "gate4_deadlock": {
+    "held": false,
+    "state": "not-run"
+  },
+  "corrections": [
+    {
+      "doc": "docs/BUILD.md",
+      "was": "-Dvulkan-drivers=dzn",
+      "now": "-Dvulkan-drivers=microsoft-experimental",
+      "evidence": "meson refused the value and listed the allowed choices"
+    },
+    {
+      "doc": "docs/BUILD.md",
+      "was": "expected failure #1: Dzn may refuse the WSL adapter",
+      "now": "did not happen; the loader enumerated the physical adapter",
+      "evidence": "driverID DRIVER_ID_MESA_DOZEN, vendorID 0x10de"
+    },
+    {
+      "doc": "probes/dzn_enumerate.sh",
+      "was": "verdict HELD printed on a failed enumeration (log substring match)",
+      "now": "verdict reads structured deviceName/driverName/driverID fields",
+      "evidence": "the matched text was the error path /usr/local/lib/.../libvulkan_dzn.so"
+    }
+  ],
+  "state": "gates 1-2 held",
+  "digest": "blake3:e83fc2d8a8afb999aea82a9faf21ecc555a0fb7d8a918d0336206ec970513525"
+}

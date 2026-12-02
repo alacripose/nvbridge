@@ -1,0 +1,10 @@
+{
+  "schema": "popit.nvbridge-ticket/1",
+  "id": "NVB-0001",
+  "url": "https://github.com/alacripose/deadlock-classic/issues/19",
+  "repo": "alacripose/deadlock-classic",
+  "number": 19,
+  "filed_at": "2026-12-02",
+  "title": "NVB-0001 \u2014 Build a Linux Vulkan renderer for Deadlock on Windows through WSL2 (nvdriver sibling)",
+  "digest": "blake3:f4a97dfa73b78b9fc99d32905e7209065ce68a4595acc4b7ccac4cbcb9ac22b9"
+}

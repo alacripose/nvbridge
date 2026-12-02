@@ -1,0 +1,24 @@
+{
+  "schema": "popit.nvbridge-repo/1",
+  "written": [
+    {
+      "path": "README.md",
+      "bytes": 4293
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 360
+    },
+    {
+      "path": "index.html",
+      "bytes": 3646
+    }
+  ],
+  "page_generated_from": [
+    "reports/gates.json",
+    "reports/gate3-present.json",
+    "reports/gate4-blocked.json"
+  ],
+  "page_is_devkit_generated": true,
+  "digest": "blake3:53cbe873039d94725d25508df9a43b48ee95cd9f9a994c9a460e9b7d8a6e503f"
+}

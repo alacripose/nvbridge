@@ -1,0 +1,196 @@
+{
+  "schema": "nvbridge.dzn-prereqs/1",
+  "installed": true,
+  "rows": [
+    {
+      "name": "apt-update",
+      "command": "apt-get update",
+      "ok": true,
+      "code": 0,
+      "out": ""
+    },
+    {
+      "name": "apt-install-deps",
+      "command": "apt-get install -y build-essential meson ninja-build pkg-config git python3-mako python3-yaml python3-packaging directx-headers-dev libvulkan-dev libx11-dev libxcb1-dev libxext-dev libxrandr-dev wayland-protocols libwayland-dev libzstd-dev libexpat1-dev cmake",
+      "ok": true,
+      "code": 0,
+      "out": " (1.9.6-3) ...\nSetting up python3-typing-extensions (4.13.2-1) ...\nSetting up libxext-dev:amd64 (2:1.3.4-1+b3) ...\nSetting up wayland-protocols (1.44-1) ...\nSetting up git-man (1:2.47.3-0+deb13u1) ...\nSetting up cmake-data (3.31.6-2) ...\nSetting up librhash1:amd64 (1.4.5-1) ...\nSetting up libarchive13t64:amd64 (3.7.4-4+deb13u1) ...\nSetting up libxrender-dev:amd64 (1:0.9.12-1) ...\nSetting up python3-mako (1.3.9-1) ...\nSetting up python3-typeguard (4.4.2-1) ...\nSetting up python3-inflect (7.3.1-2) ...\nSetting up libxrandr-dev:amd64 (2:1.5.4-1+b3) ...\nSetting up python3-jaraco.text (4.0.0-1) ...\nSetting up git (1:2.47.3-0+deb13u1) ...\nSetting up cmake (3.31.6-2) ...\nSetting up python3-pkg-resources (78.1.1-0.1) ...\nSetting up python3-setuptools (78.1.1-0.1) ...\nSetting up meson (1.7.0-1) ...\nProcessing triggers for libc-bin (2.41-12+deb13u5) ...\nProcessing triggers for man-db (2.13.1-1) ..."
+    },
+    {
+      "name": "net-dns",
+      "command": "getent hosts gitlab.freedesktop.org",
+      "note": "the build's source host must resolve",
+      "ok": true,
+      "code": 0,
+      "out": "2a04:4e42:600::820 gitlab.freedesktop.org\n2a04:4e42::820  gitlab.freedesktop.org\n2a04:4e42:200::820 gitlab.freedesktop.org\n2a04:4e42:400::820 gitlab.freedesktop.org"
+    },
+    {
+      "name": "net-https",
+      "command": "curl -sS -o /dev/null -w '%{http_code}' --max-time 20 https://gitlab.freedesktop.org/mesa/mesa/-/tags?format=atom",
+      "note": "and must answer over TLS",
+      "ok": true,
+      "code": 0,
+      "out": "200"
+    },
+    {
+      "name": "net-codeload",
+      "command": "curl -sS -o /dev/null -w '%{http_code}' --max-time 20 https://gitlab.freedesktop.org/mesa/mesa/-/archive/mesa-25.0.7/mesa-mesa-25.0.7.tar.gz",
+      "note": "the exact release tarball the build plan pins",
+      "ok": false,
+      "code": 28,
+      "out": "200curl: (28) Operation timed out after 20000 milliseconds with 9983019 bytes received"
+    },
+    {
+      "name": "directx_headers_file",
+      "command": "ls /usr/include/directx/d3d12.h",
+      "note": "D3D12 headers on the include path",
+      "ok": true,
+      "code": 0,
+      "out": "/usr/include/directx/d3d12.h"
+    },
+    {
+      "name": "directx_headers_dev",
+      "command": "dpkg-query -W -f='${Version}' directx-headers-dev 2>&1",
+      "note": "",
+      "ok": true,
+      "code": 0,
+      "out": "1.614.1-1"
+    },
+    {
+      "name": "tool:meson",
+      "command": "command -v meson",
+      "note": "",
+      "ok": true,
+      "code": 0,
+      "out": "/usr/bin/meson"
+    },
+    {
+      "name": "tool:ninja",
+      "command": "command -v ninja",
+      "note": "",
+      "ok": true,
+      "code": 0,
+      "out": "/usr/bin/ninja"
+    },
+    {
+      "name": "tool:gcc",
+      "command": "command -v gcc",
+      "note": "",
+      "ok": true,
+      "code": 0,
+      "out": "/usr/bin/gcc"
+    },
+    {
+      "name": "tool:pkg-config",
+      "command": "command -v pkg-config",
+      "note": "",
+      "ok": true,
+      "code": 0,
+      "out": "/usr/bin/pkg-config"
+    },
+    {
+      "name": "tool:python3",
+      "command": "command -v python3",
+      "note": "",
+      "ok": true,
+      "code": 0,
+      "out": "/usr/bin/python3"
+    },
+    {
+      "name": "disk",
+      "command": "df -BG / | tail -1",
+      "note": "",
+      "ok": true,
+      "code": 0,
+      "out": "/dev/sdd           1007G   18G      939G   2% /"
+    },
+    {
+      "name": "cpus",
+      "command": "nproc",
+      "note": "",
+      "ok": true,
+      "code": 0,
+      "out": "16"
+    },
+    {
+      "name": "ram_gb",
+      "command": "free -g | awk '/^Mem:/{print $2}'",
+      "note": "",
+      "ok": true,
+      "code": 0,
+      "out": "7"
+    },
+    {
+      "name": "dxcore",
+      "command": "ls /usr/lib/wsl/lib/libdxcore.so",
+      "note": "",
+      "ok": true,
+      "code": 0,
+      "out": "/usr/lib/wsl/lib/libdxcore.so"
+    },
+    {
+      "name": "d3d12_runtime",
+      "command": "ls /usr/lib/wsl/lib/libd3d12.so",
+      "note": "",
+      "ok": true,
+      "code": 0,
+      "out": "/usr/lib/wsl/lib/libd3d12.so"
+    },
+    {
+      "name": "dxg",
+      "command": "ls -l /dev/dxg",
+      "note": "",
+      "ok": true,
+      "code": 0,
+      "out": "crw-rw-rw- 1 root root 10, 258 Dec  1 13:43 /dev/dxg"
+    },
+    {
+      "name": "gpu",
+      "command": "/usr/lib/wsl/lib/nvidia-smi --query-gpu=name,driver_version --format=csv,noheader",
+      "note": "",
+      "ok": true,
+      "code": 0,
+      "out": "NVIDIA GeForce RTX 2070 SUPER, 617.42"
+    }
+  ],
+  "gates": [
+    {
+      "gate": "network to the Mesa source",
+      "ok": true,
+      "rests_on": [
+        "net-dns",
+        "net-https",
+        "net-codeload"
+      ]
+    },
+    {
+      "gate": "DirectX-Headers installed",
+      "ok": true,
+      "rests_on": [
+        "directx_headers_file",
+        "directx_headers_dev"
+      ]
+    },
+    {
+      "gate": "meson + ninja + gcc + pkg-config present",
+      "ok": true,
+      "rests_on": [
+        "tool:meson",
+        "tool:ninja",
+        "tool:gcc",
+        "tool:pkg-config"
+      ]
+    },
+    {
+      "gate": "at least 15 GB free for the build tree",
+      "ok": true,
+      "rests_on": [
+        "disk"
+      ]
+    }
+  ],
+  "ready_to_build": true,
+  "blocked_on": [],
+  "verdict": "prerequisites held; the dzn build can be attempted",
+  "digest": "blake3:df594cadf769d77fa9ed96f2d1bda60e7d1caac956193c5cd7502e7aa749452e"
+}

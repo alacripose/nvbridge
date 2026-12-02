@@ -1,0 +1,49 @@
+{
+  "schema": "popit.nvbridge-gate4/1",
+  "dll_requirements": {
+    "vulkan13": [
+      "vkQueueSubmit2",
+      "vkCmdPipelineBarrier2",
+      "vkCmdBeginRendering",
+      "vkGetPhysicalDeviceToolProperties"
+    ],
+    "ray_tracing": [
+      "vkCreateRayTracingPipelinesKHR",
+      "vkCmdTraceRaysKHR",
+      "vkGetAccelerationStructureBuildSizesKHR"
+    ],
+    "vulkan12": [
+      "vkGetSemaphoreCounterValue",
+      "vkWaitSemaphores",
+      "vkGetBufferDeviceAddress"
+    ]
+  },
+  "driver": {
+    "apiVersion": "1.2.305",
+    "deviceName": "Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER)",
+    "timelineSemaphore": "YES",
+    "bufferDeviceAddress": "YES",
+    "dynamicRendering_feature": "YES",
+    "synchronization2_feature": "YES",
+    "device_extensions": "46",
+    "symbols": {
+      "vkQueueSubmit2": "absent",
+      "vkCmdPipelineBarrier2": "absent",
+      "vkCmdBeginRendering": "absent",
+      "vkCreateRayTracingPipelinesKHR": "absent",
+      "vkGetPhysicalDeviceToolProperties": "absent"
+    }
+  },
+  "gate4": {
+    "held": false,
+    "state": "blocked-by-driver-api-level",
+    "why": "the renderer references Vulkan 1.3 entry points and ray tracing; Dzn advertises apiVersion 1.2.305 and does not export them. The 1.3 features are advertised (`dynamicRendering: YES`) and unreachable, because core-1.3 symbols are only promised when apiVersion >= 1.3."
+  },
+  "architecture": "rendersystemvulkan.dll is a Windows PE loaded through Windows' vulkan-1.dll; Dzn is a Linux .so loaded by the Linux loader inside WSL. A Linux ICD cannot serve a Windows process, so gate 4 could never have meant 'deadlock.exe loads the WSL driver'. Wine/Proton would hit the same 1.2 ceiling.",
+  "build": {
+    "ok": true,
+    "out": ""
+  },
+  "raw_tail": "e driver advertises ===\ndeviceName      : Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER)\napiVersion      : 1.2.305\ndriverVersion   : 25.0.7 (vendor-encoded)\ndeviceType      : 2 (2 = DISCRETE_GPU)\nvendorID        : 0x10de\n\n=== 2. the Vulkan 1.2 features Deadlock's renderer names ===\ntimelineSemaphore      : YES\nbufferDeviceAddress    : YES\ndrawIndirectCount      : YES\n\n=== 3. the Vulkan 1.3 features the renderer references ===\napiVersion >= 1.3      : no   <-- dynamic rendering / sync2 unavailable at this version\ndynamicRendering       : YES\nsynchronization2       : YES\n\n=== 4. device extensions Dzn exposes ===\ncount: 46\n  VK_KHR_swapchain                           YES\n  VK_KHR_ray_tracing_pipeline                no\n  VK_KHR_acceleration_structure              no\n  VK_KHR_synchronization2                    YES\n  VK_KHR_dynamic_rendering                   YES\n  VK_KHR_timeline_semaphore                  YES\n  VK_KHR_buffer_device_address               YES\n\n=== 5. do the 1.3 entry points actually resolve in the ICD? ===\n  vkQueueSubmit2                         ABSENT\n  vkCmdPipelineBarrier2                  ABSENT\n  vkCmdBeginRendering                    ABSENT\n  vkCreateRayTracingPipelinesKHR         ABSENT\n  vkGetPhysicalDeviceToolProperties      ABSENT\n\n=== VERDICT ===\nVulkan 1.3 (dynamic rendering + sync2): MISSING\nRay tracing pipeline                  : MISSING\nVulkan 1.2 features (timeline/BDA)    : provided\n\nGate 4 is BLOCKED BY THE DRIVER'S API LEVEL, measured:\n  - the renderer references Vulkan 1.3 but the device advertises 1.2\n  - the renderer references ray tracing but the extension is not exposed\n  This is a finding about Dzn, not about Deadlock, and it is the honest gate-4 result.\nWARNING: dzn is not a conformant Vulkan implementation, testing use only.",
+  "digest": "blake3:3cf3b7f6a333ff8421e0ebbb0b07fb771687a8dd4c30f2de583fa91eae40901b"
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "popit.nvbridge-build/1",
+  "project": "projects/nvbridge",
+  "written": [
+    {
+      "path": "F:\\Documents\\systems_orchestration_manager\\projects\\nvbridge\\probes\\wsl_capability.sh",
+      "bytes": 1629
+    },
+    {
+      "path": "F:\\Documents\\systems_orchestration_manager\\projects\\nvbridge\\probes\\wsl_probe.py",
+      "bytes": 1590
+    }
+  ],
+  "probe_exit": 0,
+  "rows": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "virt": "wsl",
+    "dxg": "present",
+    "d3d12": "present",
+    "dxcore": "present",
+    "cuda": "present",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER, 617.42, 7.5",
+    "nvidia_icd": "absent",
+    "dzn": "absent",
+    "mesa": "25.0.7-2+deb13u1",
+    "lavapipe": "present",
+    "directx_headers": "Candidate: 1.614.1-1",
+    "cpus": "16",
+    "deadlock": "present",
+    "dl_vulkan_dll": "present",
+    "dl_vulkan_shaders": "present"
+  },
+  "findings": [
+    {
+      "finding": "the GPU is reachable as D3D12 and CUDA, never as an NVIDIA Vulkan ICD",
+      "supported": true,
+      "rests_on": {
+        "dxg": "present",
+        "d3d12": "present",
+        "cuda": "present",
+        "nvidia_icd": "absent"
+      },
+      "plain": "WSL2 exposes the host GPU only as a paravirtual D3D12/DXCore device plus CUDA. NVIDIA publishes no Vulkan ICD for WSL, so Vulkan cannot be reached through the NVIDIA driver inside the distro at all."
+    },
+    {
+      "finding": "Vulkan-on-D3D12 (Mesa Dzn) is the only route, and Debian does not ship it",
+      "supported": true,
+      "rests_on": {
+        "d3d12": "present",
+        "dzn": "absent",
+        "mesa": "25.0.7-2+deb13u1"
+      },
+      "plain": "Dzn translates Vulkan to D3D12, which is what this WSL actually has. Debian 13's Mesa 25 does not build the Dzn driver, so it must be built from source before any Linux Vulkan renderer can touch this GPU."
+    },
+    {
+      "finding": "Deadlock ships a native Vulkan renderer and its shaders",
+      "supported": true,
+      "rests_on": {
+        "dl_vulkan_dll": "present",
+        "dl_vulkan_shaders": "present"
+      },
+      "plain": "game/bin/win64/rendersystemvulkan.dll and game/citadel/shaders_vulkan*.vpk are present, so the renderer has a real consumer rather than an imagined one."
+    },
+    {
+      "finding": "nvdriver cannot bind inside WSL2 and is used here as knowledge, not as a module",
+      "supported": true,
+      "rests_on": {
+        "kernel": "6.18.33.2-microsoft-standard-WSL2",
+        "virt": "wsl"
+      },
+      "plain": "nvdriver builds nvidia_rs.ko against Linux kernel headers and binds the GPU on a PCI bus. WSL2 runs a Microsoft kernel with no PCI access to the host GPU, so it cannot bind. Its value is the reverse-engineered hardware knowledge it documents."
+    }
+  ],
+  "supported": 4,
+  "total": 4,
+  "digest": "blake3:a7c7b23a6db7ac5e0c792835b6f6cda5b5541c395e9449f3271ae7c145460056"
+}

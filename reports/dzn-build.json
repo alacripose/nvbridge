@@ -1,0 +1,21 @@
+{
+  "schema": "nvbridge.dzn-build/1",
+  "mesa_version": "25.0.7",
+  "source": "/srv/nvbridge/mesa-mesa-25.0.7",
+  "steps": [
+    {
+      "step": "configure",
+      "command": "meson setup build --buildtype=release -Dvulkan-drivers=dzn -Dgallium-drivers= -Dglx=disabled -Dplatforms=x11 -Dvulkan-beta=true -Dvideo-codecs= -Dbuild-tests=false",
+      "ok": false,
+      "code": 1,
+      "out": "The Meson build system\nVersion: 1.7.0\nSource dir: /srv/nvbridge/mesa-mesa-25.0.7\nBuild dir: /srv/nvbridge/mesa-mesa-25.0.7/build\nBuild type: native build\n\nmeson.build:4:0: ERROR: Value \"dzn\" for option \"vulkan-drivers\" is not in allowed choices: \"auto, amd, broadcom, freedreno, intel, intel_hasvk, panfrost, swrast, virtio, imagination-experimental, microsoft-experimental, nouveau, asahi, gfxstream, all\"\n\nA full log can be found at /srv/nvbridge/mesa-mesa-25.0.7/build/meson-logs/meson-log.txt"
+    }
+  ],
+  "source_present": true,
+  "configured": false,
+  "libvulkan_dzn": [],
+  "dzn_icd_json": [],
+  "built": false,
+  "verdict": "mesa did not configure with -Dvulkan-drivers=dzn",
+  "digest": "blake3:ce38d3f4d1b126d1eab66fd1baef5ff9655b215a9c5fa3c83b653a2bfd11313d"
+}

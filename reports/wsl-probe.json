@@ -1,0 +1,25 @@
+{
+  "schema": "nvbridge.wsl-probe/1",
+  "distro": "Debian",
+  "exit": 0,
+  "rows": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "virt": "wsl",
+    "dxg": "present",
+    "d3d12": "present",
+    "dxcore": "present",
+    "cuda": "present",
+    "gpu": "NVIDIA GeForce RTX 2070 SUPER, 617.42, 7.5",
+    "nvidia_icd": "absent",
+    "dzn": "absent",
+    "mesa": "25.0.7-2+deb13u1",
+    "lavapipe": "present",
+    "directx_headers": "Candidate: 1.614.1-1",
+    "cpus": "16",
+    "deadlock": "present",
+    "dl_vulkan_dll": "present",
+    "dl_vulkan_shaders": "present"
+  },
+  "stderr": ""
+}

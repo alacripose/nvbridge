@@ -1,0 +1,32 @@
+{
+  "schema": "popit.nvbridge-gate3/1",
+  "source": "projects/nvbridge/probes/dzn_swapchain.c",
+  "build": {
+    "ok": true,
+    "out": ""
+  },
+  "run": {
+    "exit": 0,
+    "held": true
+  },
+  "measured": {
+    "device": "ok   device: Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER)",
+    "extent": "extent: 640x360  minImages: 3  maxImages: 0",
+    "formats": "ok   surface formats: 2, first = VkFormat 50, colorspace 0",
+    "present_modes": "ok   present modes: 4: 0 1 2 3  (0=IMMEDIATE 1=MAILBOX 2=FIFO 3=FIFO_RELAXED)",
+    "swapchain": "ok   vkCreateSwapchainKHR granted 4 images at 640x360",
+    "acquire": "vkAcquireNextImageKHR -> VK_SUCCESS (image 0)",
+    "present_first": "vkQueuePresentKHR   -> VK_SUCCESS",
+    "present_repeats": "ok   additional frames presented: 16/16",
+    "verdict": "VERDICT: HELD \u00e2\u20ac\u201d Dzn created an XCB swapchain on the physical adapter and presented 17 frames."
+  },
+  "raw_tail": "=== 1. instance with xcb surface support ===\nok   vkCreateInstance(xcb surface)\n\n=== 2. physical device ===\nok   device: Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER)\n     type: 2 (2 = DISCRETE_GPU)  apiVersion: 1.2.305\nok   graphics queue family: 0\n\n=== 3. X11 window + Vulkan surface ===\nok   xcb window 0x600000 mapped on 1920x1080 screen\nok   vkCreateXcbSurfaceKHR\n\n=== 4. what Dzn offers on this surface ===\nok   vkGetPhysicalDeviceSurfaceCapabilitiesKHR\n     extent: 640x360  minImages: 3  maxImages: 0\nok   surface formats: 2, first = VkFormat 50, colorspace 0\nok   present modes: 4: 0 1 2 3  (0=IMMEDIATE 1=MAILBOX 2=FIFO 3=FIFO_RELAXED)\n\n=== 5. device ===\nok   vkCreateDevice(swapchain ext)\n\n=== 6. THE SWAPCHAIN ===\nok   vkCreateSwapchainKHR granted 4 images at 640x360\n\n=== 7. acquire + present a real frame ===\n     vkAcquireNextImageKHR -> VK_SUCCESS (image 0)\n     vkQueuePresentKHR   -> VK_SUCCESS\nok   additional frames presented: 16/16\n\nVERDICT: HELD \u00e2\u20ac\u201d Dzn created an XCB swapchain on the physical adapter and presented 17 frames.\nWARNING: dzn is not a conformant Vulkan implementation, testing use only.",
+  "why_not_vkcube": "vkcube --c 30 exited 0 and selected the D3D12 GPU, but printed no surface or swapchain line. A verdict resting on that exit code would be an inference. This program asks vkCreateSwapchainKHR and vkQueuePresentKHR directly and prints their VkResult codes.",
+  "gate4_deadlock": {
+    "held": false,
+    "state": "not-run",
+    "why": "gate 3 settles the driver; the game is a separate measurement with its own feature requirements"
+  },
+  "state": "gate 3 held",
+  "digest": "blake3:aa8eb4d350a68e49739699a292b3ed85a8f4d78bb952e6c9c28ded667d8dfe97"
+}
